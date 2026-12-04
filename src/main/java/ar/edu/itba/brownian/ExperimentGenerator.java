@@ -243,7 +243,7 @@ public class ExperimentGenerator {
 
         // DCMs
         List<Double> bigDcms = new ArrayList<>(INTERVALS_QTY);
-        for (int t = 0; t < results.bigSquaredDisplacements.get(0).size(); t++) {
+        for (int t = 0; t < maxLength(results.bigSquaredDisplacements); t++) {
             bigDcms.add(0.0);
         }
 
@@ -258,7 +258,7 @@ public class ExperimentGenerator {
         }
 
         List<Double> smallDcms = new ArrayList<>(INTERVALS_QTY);
-        for (int t = 0; t < results.smallSquaredDisplacements.get(0).size(); t++) {
+        for (int t = 0; t < maxLength(results.smallSquaredDisplacements); t++) {
             smallDcms.add(0.0);
         }
 
@@ -284,6 +284,14 @@ public class ExperimentGenerator {
         dcmStr.append('\n');
 
         printStrInFile(DEFAULT_PATH + DEFAULT_DCMS_FILE, dcmStr.toString());
+    }
+
+    private static int maxLength(List<List<Double>> lists) {
+        int max = 0;
+        for (List<Double> list : lists) {
+            max = Math.max(max, list.size());
+        }
+        return max;
     }
 
     private static void printStrInFile(String path, String str) {
