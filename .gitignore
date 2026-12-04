@@ -1,7 +1,22 @@
-.idea
-out
-*.iml
+# Java build output
+out/
+*.class
+
+# Simulation output
+data/
+
+# Python
+.env/
+.venv/
+__pycache__/
 *.pyc
-data
+
+# Generated animations
+animation/
+animations/
+
+# IDE and OS files
+.idea/
+*.iml
+.vscode/
 .DS_Store
-visualization/animations
