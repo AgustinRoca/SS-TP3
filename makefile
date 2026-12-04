@@ -1,4 +1,4 @@
-JAVA_SOURCES = $(shell find src -name *.java)
+JAVA_SOURCES = $(shell find src -name '*.java')
 OUT_FOLDER = out
 
 compile:$(JAVA_SOURCES)
@@ -16,19 +16,14 @@ init:compile
 
 # You should run run before any of this commands
 visualizer:
-	cd visualization
-	bash -c "source .env/bin/activate; python visualizer.py"
+	cd visualization && bash -c "source .env/bin/activate; python visualizer.py"
 
 # You should run experiment before any of this commands
 graph1:
-	cd visualization
-	bash -c "source .env/bin/activate; python graph1.py"
+	cd visualization && bash -c "source .env/bin/activate; python graph1.py"
 graph2:
-	cd visualization
-	bash -c "source .env/bin/activate; python graph2.py"
+	cd visualization && bash -c "source .env/bin/activate; python graph2.py"
 graph3:
-	cd visualization
-	bash -c "source .env/bin/activate; python graph3.py"
+	cd visualization && bash -c "source .env/bin/activate; python graph3.py"
 graph4:
-	cd visualization
-	bash -c "source .env/bin/activate; python graph4.py"
+	cd visualization && bash -c "source .env/bin/activate; python graph4.py"
