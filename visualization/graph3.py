@@ -23,7 +23,7 @@ ax = plt.gca()
 ax.figure.set_size_inches((12,12))
 
 total_temperatures = len(tpaths)
-color_mapper = cm.get_cmap("nipy_spectral", total_temperatures + 4)
+color_mapper = plt.get_cmap("nipy_spectral", total_temperatures + 4)
 my_patches = []
 my_labels = ["Fria", "Intermedia", "Caliente"]
 for i,p in enumerate(tpaths):

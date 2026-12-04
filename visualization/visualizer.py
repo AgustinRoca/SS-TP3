@@ -36,7 +36,7 @@ print("Data parsed")
 
 
 def print_progress_helper(frame,total,save_type):
-    aux = round(total/20)
+    aux = max(1, round(total/20))
     if frame%aux == 0:
         print("Progress saving {} file: {} of {} frames ({}%)".format(save_type,frame,total,math.floor((frame/total) * 100)))
 
